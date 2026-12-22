@@ -15,7 +15,6 @@ class SignPage extends StatefulWidget {
 class _SignPageState extends State<SignPage> {
   // Contrôle l'affichage du mot de passe dans le champ associé.
   bool _isVisible = false;
-  
 
   @override
   Widget build(BuildContext context) {
@@ -126,14 +125,13 @@ class _SignPageState extends State<SignPage> {
                             Expanded(
                               // TextField permet la saisie du prénom.
                               child: TextField(
-                                
                                 style: GoogleFonts.inter(fontSize: 14),
                                 decoration: InputDecoration(
                                   // filled et fillColor donnent un fond gris au champ.
                                   filled: true,
                                   fillColor: const Color(0xFFF5F5F5),
                                   hintText: 'First Name',
-                  
+
                                   border: OutlineInputBorder(
                                     borderRadius: BorderRadius.only(
                                       topLeft: Radius.circular(30),
@@ -146,7 +144,7 @@ class _SignPageState extends State<SignPage> {
                             ),
                             // SizedBox sépare horizontalement les deux champs.
                             SizedBox(width: 8),
-                  
+
                             Expanded(
                               // TextField permet la saisie du nom.
                               child: TextField(
@@ -180,7 +178,7 @@ class _SignPageState extends State<SignPage> {
                           style: GoogleFonts.inter(fontSize: 14),
                           decoration: InputDecoration(
                             hintText: 'Email',
-                  
+
                             filled: true,
                             fillColor: const Color(0xFFF5F5F5),
                             border: OutlineInputBorder(
@@ -203,12 +201,14 @@ class _SignPageState extends State<SignPage> {
                               child: TextField(
                                 obscureText: !_isVisible,
                                 textInputAction: TextInputAction.done,
-                                autofillHints: const [AutofillHints.newPassword],
+                                autofillHints: const [
+                                  AutofillHints.newPassword,
+                                ],
                                 style: GoogleFonts.inter(fontSize: 14),
                                 decoration: InputDecoration(
                                   hintText: 'Password',
                                   filled: true,
-                  
+
                                   fillColor: const Color(0xFFF5F5F5),
                                   border: OutlineInputBorder(
                                     borderRadius: BorderRadius.only(
@@ -245,7 +245,7 @@ class _SignPageState extends State<SignPage> {
                                       },
                                     ),
                                   ),
-                  
+
                                   filled: true,
                                   fillColor: const Color(0xFFF5F5F5),
                                   border: OutlineInputBorder(
@@ -313,7 +313,7 @@ class _SignPageState extends State<SignPage> {
                                   );
                                 },
                             ),
-                  
+
                             TextSpan(
                               text: " and ",
                               style: GoogleFonts.inter(
@@ -359,13 +359,42 @@ class _SignPageState extends State<SignPage> {
                               ),
                               recognizer: TapGestureRecognizer()
                                 ..onTap = () {
-                                  // Navigation vers la page de connexion.
-                                  // Navigator.push empile LoginPage au-dessus de cette page.
                                   Navigator.pushReplacement(
                                     context,
-                                    // MaterialPageRoute construit la transition vers la page.
-                                    MaterialPageRoute(
-                                      builder: (context) => const LoginPage(),
+                                    PageRouteBuilder(
+                                      pageBuilder: (
+                                        context,
+                                        animation,
+                                        secondaryAnimation,
+                                      ) => const LoginPage(),
+                                      transitionDuration: const Duration(
+                                        milliseconds: 350,
+                                      ),
+                                      transitionsBuilder:
+                                          (
+                                            context,
+                                            animation,
+                                            secondaryAnimation,
+                                            child,
+                                          ) {
+                                            final tween =
+                                                Tween(
+                                                  begin: const Offset(
+                                                    -1.0,
+                                                    0.0,
+                                                  ),
+                                                  end: Offset.zero,
+                                                ).chain(
+                                                  CurveTween(
+                                                    curve: Curves.easeInOut,
+                                                  ),
+                                                );
+
+                                            return SlideTransition(
+                                              position: animation.drive(tween),
+                                              child: child,
+                                            );
+                                          },
                                     ),
                                   );
                                 },

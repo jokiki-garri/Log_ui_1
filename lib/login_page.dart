@@ -57,7 +57,7 @@ class _LoginPageState extends State<LoginPage> {
                   color: Colors.white,
                   boxShadow: [
                     BoxShadow(
-                      color: Colors.black.withValues(alpha:0.2),
+                      color: Colors.black.withValues(alpha: 0.2),
                       blurRadius: 10,
                       offset: Offset(0, -5),
                     ),
@@ -102,7 +102,7 @@ class _LoginPageState extends State<LoginPage> {
                                 style: GoogleFonts.inter(fontSize: 14),
                                 decoration: InputDecoration(
                                   hintText: 'Email',
-                                                
+
                                   filled: true,
                                   fillColor: const Color(0xFFF5F5F5),
                                   border: OutlineInputBorder(
@@ -128,7 +128,7 @@ class _LoginPageState extends State<LoginPage> {
                                 decoration: InputDecoration(
                                   hintText: 'Password',
                                   filled: true,
-                  
+
                                   fillColor: const Color(0xFFF5F5F5),
                                   border: OutlineInputBorder(
                                     borderRadius: BorderRadius.only(
@@ -147,11 +147,15 @@ class _LoginPageState extends State<LoginPage> {
                                 decoration: InputDecoration(
                                   suffixIcon: Center(
                                     child: IconButton(
-                                      tooltip: _isVisible 
-                                        ? 'Masquer le mot de passe'
-                                        : 'Afficher le mot de passe',
-                                    icon: Icon( _isVisible ? Icons.visibility : Icons.visibility_off_outlined),
-                                      
+                                      tooltip: _isVisible
+                                          ? 'Masquer le mot de passe'
+                                          : 'Afficher le mot de passe',
+                                      icon: Icon(
+                                        _isVisible
+                                            ? Icons.visibility
+                                            : Icons.visibility_off_outlined,
+                                      ),
+
                                       onPressed: () {
                                         setState(() {
                                           _isVisible = !_isVisible;
@@ -159,7 +163,7 @@ class _LoginPageState extends State<LoginPage> {
                                       },
                                     ),
                                   ),
-                  
+
                                   filled: true,
                                   fillColor: const Color(0xFFF5F5F5),
                                   border: OutlineInputBorder(
@@ -221,7 +225,7 @@ class _LoginPageState extends State<LoginPage> {
                                   );
                                 },
                             ),
-                  
+
                             TextSpan(
                               text: " and ",
                               style: GoogleFonts.inter(
@@ -254,7 +258,9 @@ class _LoginPageState extends State<LoginPage> {
                             fontWeight: FontWeight.bold,
                           ),
                           children: [
-                            const TextSpan(text: '''  Not registered yet? ? '''),
+                            const TextSpan(
+                              text: '''  Not registered yet? ? ''',
+                            ),
                             TextSpan(
                               text: "Sign Up Here",
                               style: GoogleFonts.inter(
@@ -264,9 +270,43 @@ class _LoginPageState extends State<LoginPage> {
                                 fontWeight: FontWeight.bold,
                               ),
                               recognizer: TapGestureRecognizer()
-                              ..onTap = (){
-                                Navigator.pushReplacement(context, MaterialPageRoute(builder: (context) => SignPage()));
-                              }
+                                ..onTap = () {
+                                  Navigator.pushReplacement(
+                                    context,
+                                    PageRouteBuilder(
+                                      pageBuilder: (
+                                        context,
+                                        animation,
+                                        secondaryAnimation,
+                                      ) => const SignPage(),
+                                      transitionDuration: const Duration(
+                                        milliseconds: 350,
+                                      ),
+                                      transitionsBuilder:
+                                          (
+                                            context,
+                                            animation,
+                                            secondaryAnimation,
+                                            child,
+                                          ) {
+                                            final tween =
+                                                Tween(
+                                                  begin: const Offset(1.0, 0.0),
+                                                  end: Offset.zero,
+                                                ).chain(
+                                                  CurveTween(
+                                                    curve: Curves.easeInOut,
+                                                  ),
+                                                );
+
+                                            return SlideTransition(
+                                              position: animation.drive(tween),
+                                              child: child,
+                                            );
+                                          },
+                                    ),
+                                  );
+                                },
                             ),
                           ],
                         ),
